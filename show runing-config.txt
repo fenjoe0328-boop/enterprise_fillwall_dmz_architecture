@@ -1,0 +1,59 @@
+enable
+configure terminal
+hostname ASA2
+
+! --- 1. Layer 3 Interface & Security Zone Configuration ---
+interface GigabitEthernet1/1
+ nameif inside
+ security-level 100
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+exit
+
+interface GigabitEthernet1/2
+ nameif outside
+ security-level 0
+ ip address 200.1.1.1 255.255.255.0
+ no shutdown
+exit
+
+interface GigabitEthernet1/3
+ nameif dmz
+ security-level 50
+ ip address 172.16.10.1 255.255.255.0
+ no shutdown
+exit
+
+! --- 2. Default Route to ISP Router ---
+route outside 0.0.0.0 0.0.0.0 200.1.1.2
+
+! --- 3. Object NAT (SNAT & Static DNAT) ---
+object network INSIDE_NET
+ subnet 192.168.10.0 255.255.255.0
+ nat (inside,outside) dynamic interface
+exit
+
+object network DMZ_NET
+ subnet 172.16.10.0 255.255.255.0
+ nat (dmz,outside) dynamic interface
+exit
+
+object network WEB_SERVER
+ host 172.16.10.10
+ nat (dmz,outside) static 200.1.1.100
+exit
+
+! --- 4. Inbound Access Control List on Outside Interface ---
+access-list OUTSIDE_TO_DMZ extended permit tcp any host 172.16.10.10 eq www
+access-list OUTSIDE_TO_DMZ extended permit icmp any any
+access-group OUTSIDE_TO_DMZ in interface outside
+
+! --- 5. Global Stateful ICMP Inspection ---
+policy-map global_policy
+ class inspection_default
+  inspect icmp
+ exit
+exit
+
+end
+write memory
