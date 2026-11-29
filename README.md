@@ -6,7 +6,7 @@ Enterprise network segmentation lab featuring Inside/DMZ/Outside security zones,
 This lab demonstrates a standard enterprise perimeter security architecture using a **Cisco ASA 5506-X** firewall. The network is segmented into three distinct security zones (**Inside**, **DMZ**, and **Outside**) to isolate public-facing servers from the internal corporate LAN while providing controlled internet access and external web publishing.
 
 ## 2. Network Topology
-![Network Topology](屏幕截图 2026-11-28 192459.png)
+![Uploading 屏幕截图 2026-11-28 192459.png…]()
 
 ## 3. IP Addressing & Security Zones
 
