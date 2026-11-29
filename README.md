@@ -4,7 +4,8 @@
 This project demonstrates the design, implementation, and troubleshooting of a three-zone enterprise perimeter security architecture using a **Cisco ASA 5506-X** firewall in Cisco Packet Tracer. The network is segmented into **Inside**, **DMZ**, and **Outside** zones to isolate public-facing web services from the internal corporate LAN while enforcing stateful inspection, NAT policies, and least-privilege access control.
 
 ## 2. Network Topology
-![Network Topology](./images/topology.png)
+<img width="1074" height="482" alt="屏幕截图 2026-11-28 192459" src="https://github.com/user-attachments/assets/af621316-e02e-4662-9138-674876d8319d" />
+
 
 ### Device Roles & Addressing Plan
 
